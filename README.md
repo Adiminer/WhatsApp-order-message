@@ -66,6 +66,8 @@ const link = buildOrderLink("0612345678", order);
 
 Fulfillment types: `"livraison"`, `"a-emporter"`, `"sur-place"`. Pass `formatMoney` in the order to use another currency formatter.
 
+`buildOrderMessage` replaces `*`, `_` and `~` in item names, options, shop and customer names, addresses and notes with their fullwidth equivalents (`＊`, `＿`, `～`). This keeps the symbols visible without applying WhatsApp formatting. For example, `Menu *XL*` appears as `Menu ＊XL＊`. The heading and total still use bold formatting.
+
 ## Why
 
 Built from experience making WhatsApp ordering flows for small Moroccan snack businesses, where orders arriving organised — items, options, total, address — saves the owner from long back-and-forth chats. The library itself is generic and contains no data from any real business.

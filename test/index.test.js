@@ -86,6 +86,24 @@ test("buildOrderMessage renders a complete French order", () => {
   assert.match(msg, /Adresse: Hay Riad, Rabat/);
 });
 
+test("buildOrderMessage keeps WhatsApp markup in order fields literal", () => {
+  const message = buildOrderMessage({
+    shopName: "*Snack*",
+    items: [{ name: "Menu *XL*", qty: 1, unitPrice: 45, options: ["_Hot_", "~Mayo~"] }],
+    customer: { name: "_Sam_" },
+    fulfillment: { type: "livraison", address: "Bloc ~A~" },
+    note: "Sans *sel*",
+  });
+
+  assert.ok(message.startsWith("*Nouvelle commande — ＊Snack＊*"));
+  assert.ok(message.includes("• 1 x Menu ＊XL＊ — 45,00 DH"));
+  assert.ok(message.includes("    + ＿Hot＿\n    + ～Mayo～"));
+  assert.ok(message.includes("*Total: 45,00 DH*"));
+  assert.ok(message.includes("Client: ＿Sam＿"));
+  assert.ok(message.includes("Adresse: Bloc ～A～"));
+  assert.ok(message.includes("Note: Sans ＊sel＊"));
+});
+
 test("buildOrderMessage supports Arabic labels", () => {
   const msg = buildOrderMessage({ ...sampleOrder, locale: "ar" });
   assert.match(msg, /طلب جديد/);

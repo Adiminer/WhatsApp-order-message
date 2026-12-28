@@ -148,6 +148,11 @@ export function calculateTotals(items, options = {}) {
   return { subtotal, deliveryFee: roundMoney(deliveryFee), discount: roundMoney(discount), total };
 }
 
+// Fullwidth symbols keep the punctuation visible without triggering WhatsApp formatting.
+function plainText(value) {
+  return String(value).replaceAll("*", "＊").replaceAll("_", "＿").replaceAll("~", "～");
+}
+
 /**
  * Build a human-readable WhatsApp order message (WhatsApp *bold* markup).
  *
@@ -176,7 +181,7 @@ export function buildOrderMessage(order) {
   });
 
   const lines = [];
-  const title = order.shopName ? `${t.newOrder} — ${order.shopName}` : t.newOrder;
+  const title = order.shopName ? `${t.newOrder} — ${plainText(order.shopName)}` : t.newOrder;
   lines.push(`*${title}*`);
   if (order.reference) lines.push(`#${order.reference}`);
   lines.push("");
@@ -184,9 +189,9 @@ export function buildOrderMessage(order) {
   for (const item of order.items) {
     assert(typeof item.name === "string" && item.name.trim() !== "", "item.name is required");
     const lineTotal = money(roundMoney(item.qty * item.unitPrice));
-    lines.push(`• ${item.qty} ${t.qty} ${item.name} — ${lineTotal}`);
+    lines.push(`• ${item.qty} ${t.qty} ${plainText(item.name)} — ${lineTotal}`);
     if (Array.isArray(item.options)) {
-      for (const opt of item.options) lines.push(`    + ${opt}`);
+      for (const opt of item.options) lines.push(`    + ${plainText(opt)}`);
     }
   }
 
@@ -197,15 +202,15 @@ export function buildOrderMessage(order) {
   lines.push(`*${t.total}: ${money(totals.total)}*`);
 
   const details = [];
-  if (order.customer?.name) details.push(`${t.customer}: ${order.customer.name}`);
+  if (order.customer?.name) details.push(`${t.customer}: ${plainText(order.customer.name)}`);
   if (order.customer?.phone) details.push(`${t.phone}: ${order.customer.phone}`);
   if (order.fulfillment?.type) {
     const label = t.fulfillment[order.fulfillment.type];
     assert(label, `unknown fulfillment type: ${order.fulfillment.type}`);
     details.push(label);
-    if (order.fulfillment.address) details.push(`${t.address}: ${order.fulfillment.address}`);
+    if (order.fulfillment.address) details.push(`${t.address}: ${plainText(order.fulfillment.address)}`);
   }
-  if (order.note) details.push(`${t.note}: ${order.note}`);
+  if (order.note) details.push(`${t.note}: ${plainText(order.note)}`);
   if (details.length > 0) {
     lines.push("");
     lines.push(...details);
