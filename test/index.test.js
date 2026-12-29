@@ -86,6 +86,25 @@ test("buildOrderMessage renders a complete French order", () => {
   assert.match(msg, /Adresse: Hay Riad, Rabat/);
 });
 
+for (const [region, currency] of [["fr-FR", "EUR"], ["fr-DZ", "DZD"]]) {
+  test(`buildOrderMessage uses the ${currency} formatter throughout the order`, () => {
+    const money = new Intl.NumberFormat(region, { style: "currency", currency });
+    const message = buildOrderMessage({
+      ...sampleOrder,
+      locale: "en",
+      discount: 2.5,
+      formatMoney: money.format,
+    });
+    const lines = message.split("\n");
+    assert.ok(lines.includes(`• 2 x Tacos poulet — ${money.format(70)}`));
+    assert.ok(lines.includes(`Subtotal: ${money.format(90)}`));
+    assert.ok(lines.includes(`Delivery: ${money.format(10)}`));
+    assert.ok(lines.includes(`Discount: -${money.format(2.5)}`));
+    assert.ok(lines.includes(`*Total: ${money.format(97.5)}*`));
+    assert.doesNotMatch(message, / DH/);
+  });
+}
+
 test("buildOrderMessage supports Arabic labels", () => {
   const msg = buildOrderMessage({ ...sampleOrder, locale: "ar" });
   assert.match(msg, /طلب جديد/);
