@@ -66,6 +66,31 @@ const link = buildOrderLink("0612345678", order);
 
 Fulfillment types: `"livraison"`, `"a-emporter"`, `"sur-place"`. Pass `formatMoney` in the order to use another currency formatter.
 
+### Use euros or Algerian dinars
+
+`formatMoney` controls how amounts are displayed, not currency conversion.
+Supply all prices, fees and discounts in the chosen currency. The order's
+`locale` controls the message labels independently.
+
+```js
+import { buildOrderMessage } from "./src/index.js";
+
+const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+const dinars = new Intl.NumberFormat("fr-DZ", { style: "currency", currency: "DZD" });
+
+console.log(buildOrderMessage({
+  items: [{ name: "Sandwich", qty: 2, unitPrice: 4.5 }],
+  deliveryFee: 1.5,
+  formatMoney: euros.format,
+}));
+
+console.log(buildOrderMessage({
+  items: [{ name: "Sandwich", qty: 2, unitPrice: 350 }],
+  deliveryFee: 100,
+  formatMoney: dinars.format,
+}));
+```
+
 ## Why
 
 Built from experience making WhatsApp ordering flows for small Moroccan snack businesses, where orders arriving organised — items, options, total, address — saves the owner from long back-and-forth chats. The library itself is generic and contains no data from any real business.
