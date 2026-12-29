@@ -52,6 +52,8 @@ const link = buildOrderLink("0612345678", order);
 // https://wa.me/212612345678?text=...
 ```
 
+For a React checkout button, see the [React example](examples/react.md).
+
 ## API
 
 | Function | What it does |
