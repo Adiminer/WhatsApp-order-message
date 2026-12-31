@@ -46,6 +46,24 @@ const LOCALES = {
     note: "ملاحظة",
     free: "مجاني",
   },
+  es: {
+    newOrder: "Nuevo pedido",
+    qty: "x",
+    subtotal: "Subtotal",
+    delivery: "Envío",
+    discount: "Descuento",
+    total: "Total",
+    customer: "Cliente",
+    phone: "Teléfono",
+    fulfillment: {
+      livraison: "Entrega a domicilio",
+      "a-emporter": "Para llevar",
+      "sur-place": "Para comer aquí",
+    },
+    address: "Dirección",
+    note: "Nota",
+    free: "Gratis",
+  },
   en: {
     newOrder: "New order",
     qty: "x",
@@ -160,7 +178,7 @@ export function calculateTotals(items, options = {}) {
  * @param {number} [order.deliveryFee]
  * @param {number} [order.discount]
  * @param {string} [order.note]
- * @param {"fr"|"ar"|"en"} [order.locale]
+ * @param {"fr"|"ar"|"en"|"es"} [order.locale]
  * @param {(amount:number)=>string} [order.formatMoney] custom money formatter
  * @returns {string}
  */
@@ -168,7 +186,7 @@ export function buildOrderMessage(order) {
   assert(order && typeof order === "object", "order must be an object");
   const locale = order.locale ?? "fr";
   const t = LOCALES[locale];
-  assert(t, `unsupported locale: ${locale} (use fr, ar or en)`);
+  assert(t, `unsupported locale: ${locale} (use fr, ar, en or es)`);
   const money = order.formatMoney ?? formatMAD;
   const totals = calculateTotals(order.items, {
     deliveryFee: order.deliveryFee,

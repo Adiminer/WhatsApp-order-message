@@ -111,3 +111,28 @@ test("buildOrderLink combines message and link", () => {
   const decoded = decodeURIComponent(link.split("?text=")[1]);
   assert.match(decoded, /Total: 100,00 DH/);
 });
+
+test("Spanish order includes delivery, discount and the final total", () => {
+  const message = buildOrderMessage({
+    locale: "es",
+    items: [{ name: "Té", unitPrice: 10, qty: 2 }],
+    deliveryFee: 5,
+    discount: 2,
+    fulfillment: { type: "livraison", address: "Calle del Sol" },
+    note: "Sin azúcar",
+  });
+  assert.equal(message, [
+    "*Nuevo pedido*",
+    "",
+    "• 2 x Té — 20,00 DH",
+    "",
+    "Subtotal: 20,00 DH",
+    "Envío: 5,00 DH",
+    "Descuento: -2,00 DH",
+    "*Total: 23,00 DH*",
+    "",
+    "Entrega a domicilio",
+    "Dirección: Calle del Sol",
+    "Nota: Sin azúcar",
+  ].join("\n"));
+});
