@@ -1,6 +1,6 @@
 # whatsapp-order-message
 
-Build clear WhatsApp order messages and `wa.me` links for small shops, snack bars and restaurants. Zero dependencies, works in Node.js (>= 18) and in the browser. Labels in French, Arabic and English, with Moroccan phone-number and dirham helpers.
+Build clear WhatsApp order messages and `wa.me` links for small shops, snack bars and restaurants. Zero dependencies, works in Node.js (>= 18) and in the browser. Labels in French, Arabic, English and Spanish, with Moroccan phone-number and dirham helpers.
 
 Many small food businesses take orders on WhatsApp but receive messy, incomplete messages: no quantities, no total, no address. This tiny library turns a structured cart into one clean, complete message the owner can act on immediately — and a click-to-chat link that opens WhatsApp with that message prefilled.
 
@@ -27,7 +27,7 @@ const order = {
   customer: { name: "Yassine", phone: "0612345678" },
   fulfillment: { type: "livraison", address: "Hay Riad, Rabat" },
   deliveryFee: 10,
-  locale: "fr", // "fr" | "ar" | "en"
+  locale: "fr", // "fr" | "ar" | "en" | "es"
 };
 
 console.log(buildOrderMessage(order));
